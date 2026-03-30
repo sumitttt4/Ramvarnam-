@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/* ===== Brand Design Tokens ===== */
+:root {
+  --maroon-deep: #4A1C2B;
+  --maroon-medium: #6B2D3E;
+  --gold-primary: #C5A54E;
+  --gold-light: #D4B86A;
+  --gold-pale: #F0E6C8;
+  --cream-bg: #FAF5ED;
+  --cream-dark: #F2EBE0;
+  --white: #FFFFFF;
+  --text-dark: #2D1A0E;
+  --text-muted: #7A6B5D;
+}
+
+/* ===== Tailwind v4 Theme ===== */
+@theme inline {
+  --color-maroon-deep: var(--maroon-deep);
+  --color-maroon-medium: var(--maroon-medium);
+  --color-gold-primary: var(--gold-primary);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-cream-bg: var(--cream-bg);
+  --color-cream-dark: var(--cream-dark);
+  --color-text-dark: var(--text-dark);
+  --color-text-muted: var(--text-muted);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Marquee Animation ===== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* ===== Scroll Reveal Animation ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-delay-1 { transition-delay: 0.1s; }
+.scroll-reveal-delay-2 { transition-delay: 0.2s; }
+.scroll-reveal-delay-3 { transition-delay: 0.3s; }
+.scroll-reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== Diya Glow Animation ===== */
+@keyframes diyaGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 6px rgba(197, 165, 78, 0.4));
+  }
+  50% { 
+    filter: drop-shadow(0 0 14px rgba(197, 165, 78, 0.7));
+  }
+}
+
+.diya-glow {
+  animation: diyaGlow 3s ease-in-out infinite;
+}
+
+/* ===== Flame Flicker ===== */
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  25% { transform: scaleY(1.05) rotate(1deg); }
+  50% { transform: scaleY(0.96) rotate(-1deg); }
+  75% { transform: scaleY(1.03) rotate(0.5deg); }
+}
+
+.flame-flicker {
+  animation: flameFlicker 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* ===== Gold Shimmer ===== */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold-primary) 0%,
+    var(--gold-light) 25%,
+    #E8D48A 50%,
+    var(--gold-light) 75%,
+    var(--gold-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s linear infinite;
+}
+
+/* ===== Mandala Pattern Background ===== */
+.mandala-bg {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(197, 165, 78, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(197, 165, 78, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 20%, rgba(197, 165, 78, 0.02) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(197, 165, 78, 0.02) 0%, transparent 40%);
+}
+
+/* ===== Ornamental Divider ===== */
+.ornament-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-pale);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* ===== Product Card Hover ===== */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(74, 28, 43, 0.08), 0 4px 12px rgba(197, 165, 78, 0.06);
+}
+
+/* ===== Category Card Hover ===== */
+.category-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: scale(1.04);
+  border-color: var(--gold-primary);
+  box-shadow: 0 8px 32px rgba(197, 165, 78, 0.12);
+}
+
+/* ===== Value Card ===== */
+.value-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(74, 28, 43, 0.1);
+}
+
+/* ===== Testimonial Card ===== */
+.testimonial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(74, 28, 43, 0.08);
+}
+
+/* ===== Focus States ===== */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: var(--gold-pale);
+  color: var(--maroon-deep);
+}
+
+/* ===== Hide scrollbar for horizontal scroll ===== */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Toran decorative border ===== */
+@keyframes toranSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1deg); }
+}
+
+/* ===== Instagram overlay ===== */
+.insta-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.insta-overlay:hover {
+  opacity: 1;
+}
+
+/* ===== Navbar transition ===== */
+.navbar-scrolled {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(74, 28, 43, 0.06);
+}
