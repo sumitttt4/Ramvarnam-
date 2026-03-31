@@ -62,17 +62,17 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-200 ${scrolled ? "bg-cream-bg/95 backdrop-blur-md shadow-sm" : "bg-cream-bg"}`}>
+    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? "bg-[#FAF5ED]/95 backdrop-blur-md shadow-[0_1px_0_rgba(197,165,78,0.1)]" : "bg-cream-bg"}`}>
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-8 py-3">
-        {/* Aggressively scale the logo to counteract massive built-in PNG padding */}
-        <a href="#" className="flex items-center group shrink-0 -my-8 md:-my-16" aria-label="Ramvarnam Home">
-          <img src="/logo.png" alt="Ramvarnam Logo" className="h-[140px] md:h-[240px] w-auto object-contain mix-blend-multiply pointer-events-none" />
+        <a href="#" className="flex flex-col items-start justify-center shrink-0" aria-label="Ramvarnam Home">
+          <span className="font-display font-bold text-[28px] text-maroon-deep leading-none">Ramvarnam</span>
+          <span className="font-body text-[9px] text-[#7A6B5D] tracking-[0.1em] mt-1 leading-none uppercase">The Soul of Indian Rituals</span>
         </a>
 
         <ul className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className="font-display text-[14px] uppercase tracking-[1px] text-maroon-deep hover:text-gold-primary transition-colors duration-200">
+              <a href={link.href} className="font-body font-medium text-[14px] capitalize tracking-[0.02em] text-maroon-deep hover:text-gold-primary transition-colors duration-200">
                 {link.label}
               </a>
             </li>
@@ -97,8 +97,9 @@ export default function Navbar() {
       {/* Mobile drawer */}
       <div className={`fixed top-0 right-0 h-full w-[300px] bg-cream-bg z-50 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex items-center justify-between p-5 border-b border-gold-pale/40 overflow-hidden">
-          <div className="-my-10 -ml-4">
-            <img src="/logo.png" alt="Ramvarnam" className="h-[140px] w-auto object-contain mix-blend-multiply pointer-events-none" />
+          <div className="flex flex-col items-start pt-2">
+            <span className="font-display font-bold text-[28px] text-maroon-deep leading-none">Ramvarnam</span>
+            <span className="font-body text-[9px] text-[#7A6B5D] tracking-[0.1em] mt-1 leading-none uppercase">The Soul of Indian Rituals</span>
           </div>
           <button onClick={() => setMobileOpen(false)} className="text-maroon-deep hover:text-gold-primary transition-colors"><CloseIcon /></button>
         </div>
@@ -106,7 +107,7 @@ export default function Navbar() {
           <ul className="flex flex-col gap-5">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a href={link.href} onClick={() => setMobileOpen(false)} className="font-display text-[16px] uppercase tracking-[1px] text-maroon-deep hover:text-gold-primary transition-colors duration-200">{link.label}</a>
+                <a href={link.href} onClick={() => setMobileOpen(false)} className="font-body font-medium text-[15px] capitalize text-maroon-deep hover:text-gold-primary transition-colors duration-200">{link.label}</a>
               </li>
             ))}
           </ul>

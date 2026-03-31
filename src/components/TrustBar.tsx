@@ -12,6 +12,7 @@ const trustItems = [
       </svg>
     ),
     label: "100% Natural",
+    desc: "Pure ingredients, no chemicals",
   },
   {
     icon: (
@@ -21,6 +22,7 @@ const trustItems = [
       </svg>
     ),
     label: "Authentic & Pure",
+    desc: "Rooted in Vedic tradition",
   },
   {
     icon: (
@@ -32,6 +34,7 @@ const trustItems = [
       </svg>
     ),
     label: "Pan-India Shipping",
+    desc: "Delivered to your doorstep",
   },
   {
     icon: (
@@ -40,26 +43,29 @@ const trustItems = [
       </svg>
     ),
     label: "Made with Devotion",
+    desc: "Handcrafted in Champaran, Bihar",
   },
 ];
 
 export default function TrustBar() {
   return (
-    <section className="bg-cream-dark border-y border-gold-pale/30">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-8">
+    <section className="bg-[#F2EBE0] py-[14px]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         <ScrollReveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-gold-pale/50">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-0 lg:divide-x-[1px] lg:divide-[rgba(197,165,78,0.15)] relative">
             {trustItems.map((item, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-center gap-3 px-4"
-              >
-                <span className="text-gold-primary flex-shrink-0">
-                  {item.icon}
-                </span>
-                <span className="font-body text-[13px] md:text-[14px] text-text-dark font-medium">
+              <div key={i} className="flex flex-col items-center justify-center text-center px-4">
+                <div className="w-[36px] h-[36px] rounded-full bg-[rgba(197,165,78,0.1)] border border-[rgba(197,165,78,0.2)] flex items-center justify-center mb-2">
+                  <span className="text-[#C5A54E] w-[18px] h-[18px] [&_svg]:w-[18px] [&_svg]:h-[18px]">
+                    {item.icon}
+                  </span>
+                </div>
+                <h4 className="font-display font-semibold text-[12px] text-[#4A1C2B]">
                   {item.label}
-                </span>
+                </h4>
+                <p className="font-body font-normal text-[11px] text-[#7A6B5D] mt-0.5">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>

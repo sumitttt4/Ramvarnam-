@@ -1,116 +1,148 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import ScrollReveal from "./ui/ScrollReveal";
 
-const HeroDiya = () => (
-  <svg viewBox="0 0 100 100" className="w-[120px] h-[120px] md:w-[150px] md:h-[150px] mx-auto diya-glow text-gold-primary relative z-10" fill="currentColor">
-    <path d="M50 20C50 20 40 40 40 50C40 55.5 44.5 60 50 60C55.5 60 60 55.5 60 50C60 40 50 20 50 20Z" fill="currentColor" opacity="0.8" />
-    <path d="M30 65C30 65 25 80 50 80C75 80 70 65 70 65C70 65 65 70 50 70C35 70 30 65 30 65Z" fill="currentColor" />
-    <ellipse cx="50" cy="85" rx="15" ry="3" fill="currentColor" opacity="0.6"/>
-  </svg>
-);
-
-const HangingBell = ({ className }: {className?: string}) => (
-  <svg className={className} viewBox="0 0 40 200" fill="none">
-    {/* Chain */}
-    <line x1="20" y1="0" x2="20" y2="150" stroke="#C5A54E" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.7" />
-    {/* Bell top ring */}
-    <circle cx="20" cy="150" r="3" fill="none" stroke="#C5A54E" strokeWidth="1.5" />
-    {/* Bell body */}
-    <path d="M20 153 C 12 153, 8 168, 6 180 L 34 180 C 32 168, 28 153, 20 153 Z" fill="#C5A54E" />
-    {/* Bell clapper */}
-    <circle cx="20" cy="180" r="3" fill="#4A1C2B" opacity="0.8"/>
-  </svg>
-);
-
-const Toran = () => (
-  <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none z-0 opacity-80 flex gap-0 pointer-events-none">
-    {[...Array(12)].map((_, i) => (
-      <svg key={i} className="min-w-[8%] h-auto max-w-[100px]" viewBox="0 0 100 40" fill="none" preserveAspectRatio="none">
-        <path d="M0 0 Q 50 25 100 0" stroke="#C5A54E" strokeWidth="1.5" opacity="0.7" fill="none" />
-        <path d="M20 5 Q 25 15 20 25 Q 15 15 20 5" fill="#C5A54E" opacity="0.6"/>
-        <path d="M50 12 Q 55 22 50 32 Q 45 22 50 12" fill="#4A1C2B" opacity="0.8"/>
-        <path d="M80 5 Q 85 15 80 25 Q 75 15 80 5" fill="#C5A54E" opacity="0.6"/>
-      </svg>
-    ))}
-  </div>
-);
-
-const CornerMandala = ({ className }: {className?: string}) => (
-  <svg className={className} viewBox="0 0 100 100" fill="none">
-    <path d="M50 0 L 65 35 L 100 50 L 65 65 L 50 100 L 35 65 L 0 50 L 35 35 Z" fill="#C5A54E" opacity="0.7" />
-    <circle cx="50" cy="50" r="22" fill="none" stroke="#FAF5ED" strokeWidth="1.5" opacity="0.9"/>
-    <circle cx="50" cy="50" r="12" fill="none" stroke="#FAF5ED" strokeWidth="1.5" opacity="0.9"/>
-  </svg>
-);
+const slides = [
+  {
+    image: "/hero/1.png",
+    subtitle: "✦ Premium Agarbatti",
+    title: "Redefining Spirituality <br />with Premium Incense",
+    desc: "Discover our handcrafted bamboo-less and charcoal-free incense collection for your daily devotion.",
+    features: [
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2v20 M12 2C8 6 8 10 12 14 M12 10c4 4 4 8 0 12"/></svg>, label: "LOW SMOKE" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="4" width="16" height="16" rx="8"/><path d="M12 8v4l3 3"/></svg>, label: "NON IRRITATING" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 16a4 4 0 100-8 4 4 0 000 8z"/></svg>, label: "PURE FRAGRANCE" }
+    ]
+  },
+  {
+    image: "/hero/2.png",
+    subtitle: "✦ PURE & SACRED",
+    title: "A New Chapter of <br /><span class='italic text-gold-primary'>Devotion Begins</span>",
+    desc: "Discover handcrafted pooja essentials made with devotion, purity, and the finest natural ingredients from the heart of Champaran.",
+    features: []
+  },
+  {
+    image: "/hero/3.png",
+    subtitle: "✦ Sacred Light",
+    title: "Illuminate Your Space <br />With Heritage Diyas",
+    desc: "Beautifully handcrafted traditional brass oil lamps that bring warmth and timeless devotion to your home.",
+    features: [
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2L12 10 M12 10C8 10 5 13 5 17L19 17C19 13 16 10 12 10z M5 17L19 17 M10 21L14 21"/></svg>, label: "SOLID BRASS" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2L15 9l7 1-5 5 1 7-7-4-7 4 1-7-5-5 7-1z"/></svg>, label: "HANDCRAFTED" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2 M12 21v2 M4.22 4.22l1.42 1.42 M18.36 18.36l1.42 1.42 M1 12h2 M21 12h2 M4.22 19.78l1.42-1.42 M18.36 5.64l1.42-1.42"/></svg>, label: "AUSPICIOUS" }
+    ]
+  },
+  {
+    image: "/hero/4.png",
+    subtitle: "✦ Herbal Harmony",
+    title: "The Essence of Nature <br />in Every Havan",
+    desc: "Premium dried spiritual herbs and pure dhoop cones sourced directly from nature for the perfect offering.",
+    features: [
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/></svg>, label: "ORGANIC" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/></svg>, label: "AROMATIC" },
+      { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2v20 M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>, label: "PURE" }
+    ]
+  }
+];
 
 export default function Hero() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [current]);
+
   return (
-    <section className="relative min-h-[85vh] bg-cream-bg flex items-center py-24 overflow-hidden">
-      {/* Decorative extracted from user new image */}
-      <Toran />
-      <HangingBell className="absolute top-0 left-4 md:left-12 w-8 md:w-10 h-auto opacity-70" />
-      <HangingBell className="absolute top-0 right-4 md:right-12 w-8 md:w-10 h-auto opacity-70" />
-      <CornerMandala className="absolute top-8 left-8 w-16 md:w-24 h-auto opacity-30 drop-shadow-sm pointer-events-none hidden md:block" />
-      <CornerMandala className="absolute top-8 right-8 w-16 md:w-24 h-auto opacity-30 drop-shadow-sm pointer-events-none hidden md:block" />
+    <section className="relative min-h-[85vh] flex flex-col justify-center overflow-hidden bg-black">
+      {/* Background Images Crossfade */}
+      {slides.map((slide, index) => (
+        <div 
+          key={index}
+          className={`absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out ${index === current ? "opacity-100" : "opacity-0"}`}
+          style={{ backgroundImage: `url('${slide.image}')` }}
+        />
+      ))}
+      
+      {/* Gradient Overlay for text readability */}
+      <div 
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{ background: "linear-gradient(to right, rgba(20,10,5,0.9) 0%, rgba(20,10,5,0.7) 45%, rgba(20,10,5,0) 100%)" }}
+      />
 
-      {/* Background gradients */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-radial from-gold-primary/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-radial from-maroon-deep/[0.03] to-transparent rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto w-full px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center z-10 relative">
-        {/* Left Content */}
-        <div className="text-center md:text-left z-10 pt-16 md:pt-10">
-          <ScrollReveal>
-            <span className="inline-block font-body text-[13px] text-gold-primary uppercase tracking-[3px] mb-6">
-              ✦ Pure & Sacred
+      <div className="max-w-7xl mx-auto w-full px-4 md:px-8 z-20 relative py-20 min-h-[500px] flex items-center">
+        {slides.map((slide, index) => (
+          <div 
+            key={index} 
+            className={`absolute left-4 md:left-8 max-w-[650px] text-left transition-all duration-1000 ease-in-out ${
+              index === current 
+                ? "opacity-100 translate-y-0 pointer-events-auto z-20" 
+                : "opacity-0 translate-y-8 pointer-events-none z-0"
+            }`}
+          >
+            <span className="inline-block font-body text-[14px] text-gold-primary uppercase tracking-[2px] mb-4 font-medium drop-shadow-sm">
+              {slide.subtitle}
             </span>
-          </ScrollReveal>
 
-          <ScrollReveal delay={1}>
-            <h1 className="font-display text-4xl md:text-[56px] font-bold text-maroon-deep leading-[1.2] mb-6 uppercase tracking-wider">
-              A New Chapter Of <br />
-              <span className="italic gold-shimmer block md:inline mt-2 md:mt-0 tracking-normal capitalize">Devotion Begins</span>
-            </h1>
-          </ScrollReveal>
+            <h1 
+              className="font-display font-semibold text-[44px] md:text-[56px] leading-[1.12] mb-6 text-[#FAF5ED] text-balance whitespace-pre-line"
+              dangerouslySetInnerHTML={{ __html: slide.title }}
+            />
 
-          <ScrollReveal delay={2}>
-            <p className="font-body text-base md:text-lg text-text-muted max-w-lg mx-auto md:mx-0 mb-10 leading-relaxed">
-              Discover handcrafted pooja essentials made with devotion, purity,
-              and the finest natural ingredients.
+            <p className="font-body text-[17px] md:text-[18px] leading-[1.6] text-[#FAF5ED]/90 mb-10 text-balance max-w-xl">
+              {slide.desc}
             </p>
-          </ScrollReveal>
 
-          <ScrollReveal delay={3}>
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-              <a href="#shop" className="w-full sm:w-auto text-center bg-gold-primary text-maroon-deep font-body font-semibold text-[15px] px-8 py-3.5 rounded-full hover:bg-gold-light transition-all duration-200">
+            {slide.features && slide.features.length > 0 && (
+              <div className="flex flex-wrap items-center gap-6 md:gap-8 mb-10">
+                {slide.features.map((feature, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-[44px] h-[44px] rounded-full border border-gold-primary flex items-center justify-center text-gold-primary">
+                      {feature.icon}
+                    </div>
+                    <span className="font-body text-[13px] font-bold text-[#FAF5ED] tracking-[0.1em] uppercase">
+                      {feature.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className={`flex flex-col sm:flex-row items-center gap-4 ${(!slide.features || slide.features.length === 0) ? 'mt-8' : ''}`}>
+              <a 
+                href="#shop" 
+                className="inline-flex items-center justify-center bg-gold-primary text-maroon-deep font-body font-semibold text-[14px] uppercase tracking-[0.08em] px-[32px] py-[14px] rounded-full hover:bg-[#B8963F] hover:scale-[1.02] shadow-[0_4px_14px_rgba(197,165,78,0.3)] transition-all duration-200 ease-in-out border-none"
+              >
                 Shop Collection
               </a>
-              <a href="#about" className="w-full sm:w-auto text-center border-2 border-maroon-deep text-maroon-deep font-body font-semibold text-[15px] px-8 py-3.5 rounded-full hover:bg-maroon-deep hover:text-cream-bg transition-all duration-200">
+              <a 
+                href="#about" 
+                className="inline-flex items-center justify-center bg-transparent border-[1.5px] border-gold-primary text-gold-primary font-body font-semibold text-[14px] uppercase tracking-[0.08em] px-[32px] py-[14px] rounded-full hover:bg-gold-primary hover:text-maroon-deep transition-all duration-200 ease-in-out"
+              >
                 Our Story
               </a>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        ))}
+      </div>
 
-        {/* Right Content */}
-        <div className="flex items-center justify-center relative pt-8 md:pt-0">
-          <ScrollReveal delay={2} className="w-full max-w-[420px] relative z-10">
-            {/* The Archway container mimicking the temple structure aesthetic */}
-            <div className="relative w-full aspect-[4/5] bg-cream-dark/80 rounded-t-full rounded-b-xl border border-gold-primary/20 flex flex-col items-center justify-end overflow-hidden shadow-sm p-8 pt-16">
-              {/* Inner arch border */}
-              <div className="absolute inset-4 border border-gold-primary/20 rounded-t-full rounded-b-lg pointer-events-none"></div>
-              
-              <HeroDiya />
-              
-              {/* Base silhouette simulating temple stairs structure */}
-              <div className="w-[80%] h-12 bg-maroon-deep/5 mt-8 border-t-2 border-gold-primary/30 relative flex flex-col items-center">
-                 <div className="w-[80%] h-3 bg-maroon-deep/10 border-t border-gold-primary/20"></div>
-                 <div className="w-[60%] h-3 bg-maroon-deep/15 border-t border-gold-primary/10"></div>
-                 <div className="w-[40%] h-6 bg-maroon-deep/20 border-t border-gold-primary/10"></div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
+      {/* Slide Indicators */}
+      <div className="absolute bottom-10 left-0 right-0 z-30 flex justify-center gap-3">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrent(index)}
+            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+              index === current ? "bg-gold-primary scale-125" : "bg-white/40 hover:bg-white/80"
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
       </div>
     </section>
   );
 }
+

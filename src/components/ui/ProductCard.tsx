@@ -16,9 +16,9 @@ export default function ProductCard({
   icon,
 }: ProductCardProps) {
   return (
-    <div className="product-card bg-white rounded-2xl overflow-hidden border border-gold-pale/40 group cursor-pointer">
+    <div className="product-card bg-white rounded-2xl overflow-hidden border border-[rgba(197,165,78,0.12)] p-0 group cursor-pointer flex flex-col h-full">
       {/* Image Placeholder */}
-      <div className="relative aspect-square bg-cream-dark flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-square bg-[#F2EBE0] flex items-center justify-center w-full overflow-hidden">
         <div className="text-gold-primary/30 group-hover:text-gold-primary/50 transition-colors duration-300">
           {icon}
         </div>
@@ -32,30 +32,23 @@ export default function ProductCard({
       </div>
 
       {/* Content */}
-      <div className="p-4 md:p-5">
-        <h3 className="font-body font-semibold text-[15px] text-text-dark mb-1 leading-snug">
+      <div className="flex flex-col flex-grow">
+        <h3 className="font-display font-semibold text-[16px] text-[#2D1A0E] mt-4 px-4 truncate leading-[1.6]">
           {name}
         </h3>
-        <p className="font-body text-[13px] text-text-muted mb-3 truncate">
-          {description}
-        </p>
-        <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-2">
-            <span className="font-body font-bold text-maroon-deep text-lg">
-              ₹{price}
-            </span>
-            <span className="font-body text-text-muted text-sm line-through">
-              ₹{mrp}
-            </span>
-          </div>
-          <button
-            className="px-4 py-2 rounded-full border border-gold-primary text-gold-primary text-[13px] font-body font-semibold
-                       hover:bg-gold-primary hover:text-maroon-deep transition-all duration-250 cursor-pointer"
-            aria-label={`Add ${name} to cart`}
-          >
-            Add to Cart
-          </button>
+        {description && (
+          <p className="font-body text-[13px] text-text-muted px-4 mt-1 truncate">
+            {description}
+          </p>
+        )}
+        <div className="px-4 mt-[2px] mb-2 flex flex-grow items-center">
+          <span className="font-body font-bold text-[#4A1C2B] text-[16px]">₹{price}</span>
+          <span className="font-body text-[#7A6B5D] font-normal text-[14px] line-through ml-2">₹{mrp}</span>
         </div>
+
+        <button className="mx-4 mb-4 mt-auto py-[10px] rounded-full border-[1.5px] border-[#C5A54E] text-[#C5A54E] font-body font-semibold text-[13px] uppercase tracking-[0.06em] hover:bg-[#C5A54E] hover:text-[#4A1C2B] transition-colors duration-200 cursor-pointer text-center bg-transparent">
+          Add to Cart
+        </button>
       </div>
     </div>
   );

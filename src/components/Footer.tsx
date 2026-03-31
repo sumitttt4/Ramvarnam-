@@ -1,5 +1,8 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
 const PhoneIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
 );
@@ -63,17 +66,7 @@ const helpLinks = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative bg-maroon-deep text-cream-bg pt-0 overflow-hidden mandala-bg">
-      {/* Gayatri Mantra Marquee */}
-      <div className="w-full border-b border-gold-primary/20 py-2.5 overflow-hidden flex bg-maroon-medium/50 mb-10">
-        <div className="animate-marquee whitespace-nowrap flex items-center gap-10 font-body text-gold-primary text-[15px] tracking-wider opacity-90">
-          {[...Array(6)].map((_, i) => (
-            <span key={i}>
-              ।। ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ।।
-            </span>
-          ))}
-        </div>
-      </div>
+    <footer id="contact" className="relative bg-maroon-deep text-cream-bg pt-12 overflow-hidden mandala-bg">
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 pb-12">
         
@@ -82,26 +75,26 @@ export default function Footer() {
           
           {/* Left section - Subscribe (spans 5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <h3 className="font-display text-2xl md:text-3xl font-medium mb-6 text-white max-w-sm">
+            <h3 className="font-display text-[26px] md:text-[32px] font-normal mb-6 text-white max-w-sm leading-[1.3]">
               Stay Connected to Daily Pooja Essentials
             </h3>
             <div className="relative max-w-sm mb-6">
-              <input 
+              <Input 
                 type="email" 
                 placeholder="Sign up for extra 10% off" 
-                className="w-full bg-cream-bg text-text-dark rounded-full py-3.5 pl-6 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-gold-primary transition-shadow" 
+                className="w-full bg-cream-bg border-none text-text-dark rounded-full h-[52px] pl-6 pr-12 text-[15px] focus-visible:ring-2 focus-visible:ring-gold-primary transition-shadow shadow-sm" 
               />
               <button 
                 type="submit" 
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-gold-primary p-2 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-gold-primary p-2 transition-colors"
                 aria-label="Subscribe"
               >
                 <ArrowRight />
               </button>
             </div>
-            <button className="bg-gold-primary text-maroon-deep font-semibold rounded-full py-2.5 px-6 text-[13px] hover:bg-gold-light transition-colors self-start shadow-md">
+            <Button className="rounded-full h-11 px-6 font-body font-medium text-[14px] self-start shadow-md">
               Wholesale / Bulk / B2B
-            </button>
+            </Button>
           </div>
 
           {/* Links section (spans 7 cols) */}
@@ -109,7 +102,7 @@ export default function Footer() {
             {/* Shop */}
             <div>
               <h4 className="font-body font-bold text-white uppercase tracking-[1.5px] text-xs mb-5">Shop</h4>
-              <ul className="space-y-3 font-body text-[13px] text-cream-bg/80">
+              <ul className="space-y-3 font-body text-[14px] text-cream-bg/80">
                 {shopLinks.map(link => (
                   <li key={link}><a href="#" className="hover:text-gold-primary transition-colors">{link}</a></li>
                 ))}
@@ -118,7 +111,7 @@ export default function Footer() {
             {/* About */}
             <div>
               <h4 className="font-body font-bold text-white uppercase tracking-[1.5px] text-xs mb-5">About</h4>
-              <ul className="space-y-3 font-body text-[13px] text-cream-bg/80">
+              <ul className="space-y-3 font-body text-[14px] text-cream-bg/80">
                 {aboutLinks.map(link => (
                   <li key={link}><a href="#" className="hover:text-gold-primary transition-colors">{link}</a></li>
                 ))}
@@ -127,7 +120,7 @@ export default function Footer() {
             {/* Help */}
             <div className="col-span-2 md:col-span-1">
               <h4 className="font-body font-bold text-white uppercase tracking-[1.5px] text-xs mb-5">Need Help?</h4>
-              <ul className="space-y-3 font-body text-[13px] text-cream-bg/80">
+              <ul className="space-y-3 font-body text-[14px] text-cream-bg/80">
                 {helpLinks.map(link => (
                   <li key={link}><a href="#" className="hover:text-gold-primary transition-colors">{link}</a></li>
                 ))}
@@ -137,10 +130,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom Contact & Address Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-center justify-between border-t border-gold-primary/20 pt-10 mt-4 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center justify-between border-t border-gold-primary/20 py-3 mt-8 relative z-10">
           
           {/* Left: Contact Info */}
-          <div className="flex flex-col gap-3 font-body text-[13px] text-cream-bg/90 order-3 md:order-1 items-center md:items-start text-center md:text-left mt-6 md:mt-0">
+          <div className="flex flex-col gap-3 font-body text-[14px] text-cream-bg/90 order-3 md:order-1 items-center md:items-start text-center md:text-left mt-6 md:mt-0">
             <div className="flex items-center gap-3 hover:text-gold-primary transition-colors cursor-pointer">
               <PhoneIcon /> 
               <span>+91 98765 43210</span>
@@ -155,17 +148,17 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Center: Extremely Large Logo overlapping boundaries */}
-          <div className="flex justify-center -mt-24 md:-mt-32 order-1 md:order-2 overflow-visible relative z-30 pointer-events-none">
+          {/* Center: Compact Logo */}
+          <div className="flex justify-center order-1 md:order-2 overflow-visible relative z-30 pointer-events-none">
             <img 
               src="/logo.png" 
               alt="Ramvarnam" 
-              className="h-[220px] md:h-[280px] w-auto object-contain mix-blend-multiply drop-shadow-2xl" 
+              className="h-[100px] md:h-[130px] w-auto object-contain mix-blend-multiply drop-shadow-lg" 
             />
           </div>
 
           {/* Right: Address & Socials */}
-          <div className="flex flex-col items-center md:items-end gap-1 font-body text-[13px] text-cream-bg/90 text-center md:text-right order-2 md:order-3 mt-4 md:mt-0">
+          <div className="flex flex-col items-center md:items-end gap-1 font-body text-[14px] text-cream-bg/90 text-center md:text-right order-2 md:order-3 mt-4 md:mt-0">
             <h4 className="font-bold text-white text-sm mb-1">Address</h4>
             <p className="leading-relaxed">
               Ramyad & Sons Udyog Pvt Ltd,<br/>

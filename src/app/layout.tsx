@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, Geist } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans",
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn(playfair.variable, dmSans.variable, "font-sans", geist.variable)}>
+    <html lang="en" className={cn(cormorant.variable, plusJakarta.variable, "font-sans", geist.variable)}>
       <body className="min-h-screen font-body antialiased">{children}</body>
     </html>
   );
