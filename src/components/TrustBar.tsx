@@ -49,23 +49,25 @@ const trustItems = [
 
 export default function TrustBar() {
   return (
-    <section className="bg-[#F2EBE0] py-[14px]">
+    <section className="bg-[#FAF5ED] border-b border-[rgba(197,165,78,0.15)] py-[14px]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <ScrollReveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-0 lg:divide-x-[1px] lg:divide-[rgba(197,165,78,0.15)] relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-0 lg:divide-x-[1px] lg:divide-[rgba(197,165,78,0.15)] relative">
             {trustItems.map((item, i) => (
-              <div key={i} className="flex flex-col items-center justify-center text-center px-4">
-                <div className="w-[36px] h-[36px] rounded-full bg-[rgba(197,165,78,0.1)] border border-[rgba(197,165,78,0.2)] flex items-center justify-center mb-2">
+              <div key={i} className="flex flex-row items-center justify-start lg:justify-center text-left px-6 lg:px-4 gap-4">
+                <div className="w-[36px] h-[36px] flex-shrink-0 rounded-full bg-[rgba(197,165,78,0.1)] border border-[rgba(197,165,78,0.2)] flex items-center justify-center">
                   <span className="text-[#C5A54E] w-[18px] h-[18px] [&_svg]:w-[18px] [&_svg]:h-[18px]">
                     {item.icon}
                   </span>
                 </div>
-                <h4 className="font-display font-semibold text-[12px] text-[#4A1C2B]">
-                  {item.label}
-                </h4>
-                <p className="font-body font-normal text-[11px] text-[#7A6B5D] mt-0.5">
-                  {item.desc}
-                </p>
+                <div className="flex flex-col">
+                  <h4 className="font-display font-semibold text-[13px] md:text-[14px] text-[#4A1C2B] leading-tight">
+                    {item.label}
+                  </h4>
+                  <p className="font-body font-normal text-[11px] md:text-[12px] text-[#7A6B5D] leading-tight mt-0.5">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
